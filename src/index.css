@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0d1117;
+  --foreground: #111111;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --card-shadow: rgba(0, 0, 0, 0.06);
+  --accent: #111111;
+  --accent-hover: #2a2a2a;
+  --muted: #666666;
+  --divider: rgba(0, 0, 0, 0.08);
+  --orb-top: #ffffff;
+  --orb-bottom: #ffffff;
+}
+
+.dark {
+  --background: #0d1117;
+  --foreground: #f4f4f6;
+  --card-bg: rgba(25, 25, 28, 0.45);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: rgba(0, 0, 0, 0.45);
+  --accent: #ffffff;
+  --accent-hover: #e2e2e7;
+  --muted: #a0a0aa;
+  --divider: rgba(255, 255, 255, 0.08);
+  --orb-top: #4b5563;
+  --orb-bottom: #1f2937;
+}
+
+@theme {
+  /* Colors — matching hero section (#0d1117 background) */
+  --color-bg: #0d1117;
+  --color-surface: #0a0a0a;
+  --color-surface-light: #111111;
+  --color-gold: #FFD54F;
+  --color-gold-dim: #b8982e;
+  --color-gold-glow: rgba(255, 213, 79, 0.15);
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #888888;
+  --color-text-muted: #555555;
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+  --color-glass-bg: rgba(255, 255, 255, 0.03);
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-display: "Sora", sans-serif;
+
+  --color-surface-variant: #21262d;
+  --color-on-secondary-container: #c9d1d9;
+  --color-on-secondary: #ffffff;
+  --color-surface-container-lowest: #0d1117;
+  --color-on-tertiary: #ffffff;
+  --color-on-secondary-fixed-variant: #c9d1d9;
+  --color-surface: #0d1117;
+  --color-primary-container: #161b22;
+  --color-tertiary-container: #161b22;
+  --color-secondary-fixed: #21262d;
+  --color-inverse-on-surface: #0d1117;
+  --color-error-container: #ffdad6;
+  --color-surface-container-high: #161b22;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-card-shadow: var(--card-shadow);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+  --font-heading: Sora, sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --color-on-tertiary-fixed: #ffffff;
+  --color-surface-tint: #8b949e;
+  --color-on-primary-fixed-variant: #c9d1d9;
+  --color-on-primary-fixed: #ffffff;
+  --color-on-primary-container: #e6edf3;
+  --color-inverse-surface: #f0f6fc;
+  --color-tertiary-fixed-dim: #8b949e;
+  --color-tertiary-fixed: #c9d1d9;
+  --color-primary: #ffffff;
+  --color-surface-container-low: #0d1117;
+  --color-on-tertiary-fixed-variant: #c9d1d9;
+  --color-surface-bright: #161b22;
+  --color-on-primary: #0d1117;
+  --color-secondary-container: #21262d;
+  --color-surface-container: #161b22;
+  --color-on-surface: #ffffff;
+  --color-on-secondary-fixed: #ffffff;
+  --color-on-tertiary-container: #e6edf3;
+  --color-on-background: #ffffff;
+  --color-error: #f85149;
+  --color-secondary: #8b949e;
+  --color-surface-dim: #0d1117;
+  --color-on-error-container: #f85149;
+  --color-primary-fixed: #c9d1d9;
+  --color-surface-container-highest: #21262d;
+  --color-outline: #30363d;
+  --color-inverse-primary: #0d1117;
+  --color-on-surface-variant: #e6edf3;
+  --color-secondary-fixed-dim: #484f58;
+  --color-outline-variant: #21262d;
+  --color-primary-fixed-dim: #8b949e;
+  --color-tertiary: #ffffff;
+  --color-on-error: #ffffff;
+
+  /* Font Families mapping */
+  --font-display-xl: Sora, sans-serif;
+  --font-display-xl-mobile: Sora, sans-serif;
+  --font-headline-lg: Sora, sans-serif;
+  --font-body-md: "Space Grotesk", sans-serif;
+  --font-label-sm: "Space Grotesk", sans-serif;
+  --font-headline-lg-mobile: Sora, sans-serif;
+  --font-body-lg: "Space Grotesk", sans-serif;
+  --font-label-caps: "Space Grotesk", sans-serif;
+
+  /* Spacing mapping */
+  --spacing-gutter: 24px;
+  --spacing-unit: 8px;
+  --spacing-margin-desktop: 64px;
+  --spacing-container-max: 1440px;
+  --spacing-margin-mobile: 20px;
+  --spacing-grid-columns: 12;
+}
+
+/* Custom Base / Utility Styles */
+.split-parent,
+.split-line,
+.split-word,
+.split-char {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Premium grid pattern overlay */
+.premium-bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.technical-grid {
+  background-image: 
+    radial-gradient(circle at 50% 50%, transparent 0%, transparent 60%, rgba(139, 148, 158, 0.06) 60.5%, transparent 61%),
+    radial-gradient(circle at 50% 50%, transparent 0%, transparent 40%, rgba(139, 148, 158, 0.03) 40.5%, transparent 41%);
+  background-size: 100% 100%;
+}
+
+/* Hide scrollbar by default for premium look, scrollable on mobile/tablet */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3D card layout properties */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Hover link underline slide animation */
+.hover-underline-slide {
+  position: relative;
+}
+.hover-underline-slide::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+.hover-underline-slide:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Fade up animations for premium feel */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Slow pulse animations for ambient glow orbs */
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    opacity: 0.22;
+    transform: scale(1.08) translate(30px, -20px);
+  }
+  66% {
+    opacity: 0.12;
+    transform: scale(0.95) translate(-20px, 15px);
+  }
+}
+
+@keyframes pulseSlowDelay {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    opacity: 0.18;
+    transform: scale(1.1) translate(-40px, 25px);
+  }
+  66% {
+    opacity: 0.1;
+    transform: scale(0.92) translate(25px, -30px);
+  }
+}
+
+@keyframes pulseSlowDelay2 {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    opacity: 0.16;
+    transform: scale(1.05) translate(20px, 30px);
+  }
+  66% {
+    opacity: 0.08;
+    transform: scale(0.98) translate(-15px, -20px);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 20s ease-in-out infinite;
+}
+
+.animate-pulse-slow-delay {
+  animation: pulseSlowDelay 25s ease-in-out infinite;
+}
+
+.animate-pulse-slow-delay2 {
+  animation: pulseSlowDelay2 30s ease-in-out infinite;
+}
+
+/* Custom Selection style */
+::selection {
+  background: #ffffff;
+  color: #0d1117;
+}
+
+/* Floating orb ambient animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(12px, -18px) scale(1.04);
+  }
+  66% {
+    transform: translate(-8px, 10px) scale(0.97);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 10s ease-in-out 2s infinite;
+}
+
+/* Subtle pulse for badge */
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Custom rotation animations for futuristic orbits */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverse-spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+.animate-reverse-spin {
+  animation: reverse-spin 16s linear infinite;
+}
+
+/* Floating animation for hologram image */
+@keyframes float-element {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-element {
+  animation: float-element 5s ease-in-out infinite;
+}
+
+/* 3D Earth-like rotation animation around Y-axis */
+@keyframes earth-spin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.animate-earth-spin {
+  transform-style: preserve-3d;
+  animation: earth-spin 24s linear infinite;
+}
+
+/* Global typography & color standards */
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #0d1117;
+  color: #ffffff;
+}
+
+p, span, li, a, button, input, textarea {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', sans-serif !important;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Retain transparency for gradient text headings */
+h1.text-transparent, 
+h2.text-transparent, 
+h3.text-transparent, 
+h4.text-transparent, 
+h5.text-transparent, 
+h6.text-transparent,
+[class*="text-transparent"] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+code, kbd, samp, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Desktop home opening: the robot wipes in once, while CBNCC moves continuously behind it. */
+@keyframes hero-image-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 50% 0 50%);
+    transform: translateY(42px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(6px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-wordmark-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+.hero-image-reveal {
+  animation: hero-image-reveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path, opacity, transform;
+}
+
+.hero-wordmark-track {
+  animation: hero-wordmark-marquee 18s linear infinite;
+  will-change: transform;
+}
